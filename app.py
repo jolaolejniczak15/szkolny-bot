@@ -1,6 +1,3 @@
-import ipywidgets as widgets
-from IPython.display import display, HTML, clear_output
-
 # Słownik z godzinami lekcji
 plan_lekcji = {
     1: ("08:00", "08:45"),

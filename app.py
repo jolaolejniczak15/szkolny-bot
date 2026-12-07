@@ -3,7 +3,7 @@ import streamlit as st
 # Ustawienia strony
 st.set_page_config(page_title='Szkolny Asystent Dzwonkow', page_icon='bell', layout='centered')
 
-# Naglowek aplikacji w czystym Streamlit Markdown
+# Naglowek aplikacji
 st.title('🔔 Szkolny Asystent Dzwonków')
 st.subheader('Dowiedz się szybko, kiedy kończy się lekcja lub ile trwa przerwa!')
 
@@ -29,22 +29,12 @@ if 'messages' not in st.session_state:
 col1, col2 = st.columns(2)
 with col1:
     if st.button('Pokaż rozkład lekcji', use_container_width=True):
-        rozklad = '**Oto pełny rozkład dzwonków:**
-
-' + '
-'.join([f'* Lekcja {l}: {s} - {k}' for l, (s, k) in plan_lekcji.items()])
+        rozklad = '**Oto pełny rozkład dzwonków:**\n\n' + '\n'.join([f'* Lekcja {l}: {s} - {k}' for l, (s, k) in plan_lekcji.items()])
         st.session_state.messages.append({'role': 'user', 'content': 'Pokaż rozkład lekcji'})
         st.session_state.messages.append({'role': 'assistant', 'content': rozklad})
 with col2:
     if st.button('Kiedy są przerwy?', use_container_width=True):
-        przerwy = '**Oto lista przerw między lekcjami:**
-* Po 1. lekcji: 08:45 - 08:55 (10 min)
-* Po 2. lekcji: 09:40 - 09:50 (10 min)
-* Po 3. lekcji: 10:35 - 10:45 (10 min)
-* Po 4. lekcji: 11:30 - 11:40 (10 min)
-* Po 5. lekcji (długa przerwa): 12:25 - 12:45 (20 min)
-* Po 6. lekcji: 13:30 - 13:45 (15 min)
-* Po 7. lekcji: 14:30 - 14:35 (5 min)'
+        przerwy = '**Oto lista przerw między lekcjami:**\n* Po 1. lekcji: 08:45 - 08:55 (10 min)\n* Po 2. lekcji: 09:40 - 09:50 (10 min)\n* Po 3. lekcji: 10:35 - 10:45 (10 min)\n* Po 4. lekcji: 11:30 - 11:40 (10 min)\n* Po 5. lekcji (długa przerwa): 12:25 - 12:45 (20 min)\n* Po 6. lekcji: 13:30 - 13:45 (15 min)\n* Po 7. lekcji: 14:30 - 14:35 (5 min)'
         st.session_state.messages.append({'role': 'user', 'content': 'Kiedy są przerwy?'})
         st.session_state.messages.append({'role': 'assistant', 'content': przerwy})
 
@@ -72,19 +62,9 @@ if prompt := st.chat_input('Wpisz pytanie (np. lekcja 3)...'):
 
     if not found_lesson:
         if 'przerw' in zapytanie_clean:
-            bot_response = '**Oto lista przerw między lekcjami:**
-* Po 1. lekcji: 08:45 - 08:55 (10 min)
-* Po 2. lekcji: 09:40 - 09:50 (10 min)
-* Po 3. lekcji: 10:35 - 10:45 (10 min)
-* Po 4. lekcji: 11:30 - 11:40 (10 min)
-* Po 5. lekcji (długa przerwa): 12:25 - 12:45 (20 min)
-* Po 6. lekcji: 13:30 - 13:45 (15 min)
-* Po 7. lekcji: 14:30 - 14:35 (5 min)'
+            bot_response = '**Oto lista przerw między lekcjami:**\n* Po 1. lekcji: 08:45 - 08:55 (10 min)\n* Po 2. lekcji: 09:40 - 09:50 (10 min)\n* Po 3. lekcji: 10:35 - 10:45 (10 min)\n* Po 4. lekcji: 11:30 - 11:40 (10 min)\n* Po 5. lekcji (długa przerwa): 12:25 - 12:45 (20 min)\n* Po 6. lekcji: 13:30 - 13:45 (15 min)\n* Po 7. lekcji: 14:30 - 14:35 (5 min)'
         elif 'lekcj' in zapytanie_clean or 'godzin' in zapytanie_clean or 'dzwon' in zapytanie_clean:
-            bot_response = '**Oto pełny rozkład dzwonków:**
-
-' + '
-'.join([f'* Lekcja {l}: {s} - {k}' for l, (s, k) in plan_lekcji.items()])
+            bot_response = '**Oto pełny rozkład dzwonków:**\n\n' + '\n'.join([f'* Lekcja {l}: {s} - {k}' for l, (s, k) in plan_lekcji.items()])
         else:
             bot_response = "Nie do końca zrozumiałem. Spróbuj zapytać np.: 'kiedy jest lekcja 5?' lub 'kiedy są przerwy?'."
 

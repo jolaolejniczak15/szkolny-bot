@@ -82,7 +82,7 @@ with col2:
 with col3:
     if st.button('🗑️ Wyczyść czat', use_container_width=True):
         st.session_state.messages = [
-            {'role': 'assistant', 'content': 'Cześć! Jestem Twoim szkolnym pomocnikiem. Kliknij jeden z przycisków poniżej lub napisz do mnie pytanie!'}
+            {'role': 'assistant', 'content': 'Cześć! Jestem Twoim szkolnym pomocnikiem. Kliknij jeden z przycisków powyżej lub napisz do mnie pytanie!'}
         ]
         st.rerun()
 

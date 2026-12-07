@@ -64,7 +64,7 @@ st.info(status_text)
 # Inicjalizacja historii chatu w sesji Streamlit
 if 'messages' not in st.session_state:
     st.session_state.messages = [
-        {'role': 'assistant', 'content': 'Cześć! Jestem Twoim szkolnym pomocnikiem. Kliknij jeden z przycisków poniżej lub napisz do mnie pytanie!'}
+        {'role': 'assistant', 'content': 'Cześć! Jestem Twoim szkolnym pomocnikiem. Kliknij jeden z przycisków powyżej lub napisz do mnie pytanie!'}
     ]
 
 # Szybkie przyciski pomocy

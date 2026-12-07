@@ -3,8 +3,9 @@ import streamlit as st
 # Ustawienia strony
 st.set_page_config(page_title='Szkolny Asystent Dzwonkow', page_icon='bell', layout='centered')
 
-# Naglowek aplikacji - otoczony apostrofami, wewnatrz bezpieczne cudzyslowy
-st.markdown("<div style="background-color: #4285F4; color: white; padding: 20px; border-radius: 8px; font-family: sans-serif; margin-bottom: 25px; text-align: center;"> <h2 style="margin: 0;">&#128276; Szkolny Asystent Dzwonkow</h2> <p style="margin: 5px 0 0 0; font-size: 15px;">Dowiedz sie szybko, kiedy konczy sie lekcja lub ile trwa przerwa!</p></div>", unsafe_allow_html=True)
+# Naglowek aplikacji w czystym Streamlit Markdown
+st.title('🔔 Szkolny Asystent Dzwonków')
+st.subheader('Dowiedz się szybko, kiedy kończy się lekcja lub ile trwa przerwa!')
 
 # Slownik z godzinami lekcji
 plan_lekcji = {
@@ -21,20 +22,20 @@ plan_lekcji = {
 # Inicjalizacja historii chatu w sesji Streamlit
 if 'messages' not in st.session_state:
     st.session_state.messages = [
-        {'role': 'assistant', 'content': 'Czesc! Jestem Twoim szkolnym pomocnikiem. Kliknij jeden z przycisków ponizej lub napisz do mnie pytanie!'}
+        {'role': 'assistant', 'content': 'Cześć! Jestem Twoim szkolnym pomocnikiem. Kliknij jeden z przycisków poniżej lub napisz do mnie pytanie!'}
     ]
 
 # Szybkie przyciski pomocy
 col1, col2 = st.columns(2)
 with col1:
-    if st.button('Pokaz rozklad lekcji', use_container_width=True):
-        rozklad = '**Oto pelny rozklad dzwonkow:**\n\n' + '\n'.join([f'* Lekcja {l}: {s} - {k}' for l, (s, k) in plan_lekcji.items()])
-        st.session_state.messages.append({'role': 'user', 'content': 'Pokaz rozklad lekcji'})
+    if st.button('Pokaż rozkład lekcji', use_container_width=True):
+        rozklad = '**Oto pełny rozkład dzwonków:**\n\n' + '\n'.join([f'* Lekcja {l}: {s} - {k}' for l, (s, k) in plan_lekcji.items()])
+        st.session_state.messages.append({'role': 'user', 'content': 'Pokaż rozkład lekcji'})
         st.session_state.messages.append({'role': 'assistant', 'content': rozklad})
 with col2:
-    if st.button('Kiedy sa przerwy?', use_container_width=True):
-        przerwy = '**Oto lista przerw miedzy lekcjami:**\n* Po 1. lekcji: 08:45 - 08:55 (10 min)\n* Po 2. lekcji: 09:40 - 09:50 (10 min)\n* Po 3. lekcji: 10:35 - 10:45 (10 min)\n* Po 4. lekcji: 11:30 - 11:40 (10 min)\n* Po 5. lekcji (dluga przerwa): 12:25 - 12:45 (20 min)\n* Po 6. lekcji: 13:30 - 13:45 (15 min)\n* Po 7. lekcji: 14:30 - 14:35 (5 min)'
-        st.session_state.messages.append({'role': 'user', 'content': 'Kiedy sa przerwy?'})
+    if st.button('Kiedy są przerwy?', use_container_width=True):
+        przerwy = '**Oto lista przerw między lekcjami:**\n* Po 1. lekcji: 08:45 - 08:55 (10 min)\n* Po 2. lekcji: 09:40 - 09:50 (10 min)\n* Po 3. lekcji: 10:35 - 10:45 (10 min)\n* Po 4. lekcji: 11:30 - 11:40 (10 min)\n* Po 5. lekcji (długa przerwa): 12:25 - 12:45 (20 min)\n* Po 6. lekcji: 13:30 - 13:45 (15 min)\n* Po 7. lekcji: 14:30 - 14:35 (5 min)'
+        st.session_state.messages.append({'role': 'user', 'content': 'Kiedy są przerwy?'})
         st.session_state.messages.append({'role': 'assistant', 'content': przerwy})
 
 # Wyswietlanie historii chatu
@@ -61,11 +62,11 @@ if prompt := st.chat_input('Wpisz pytanie (np. lekcja 3)...'):
 
     if not found_lesson:
         if 'przerw' in zapytanie_clean:
-            bot_response = '**Oto lista przerw miedzy lekcjami:**\n* Po 1. lekcji: 08:45 - 08:55 (10 min)\n* Po 2. lekcji: 09:40 - 09:50 (10 min)\n* Po 3. lekcji: 10:35 - 10:45 (10 min)\n* Po 4. lekcji: 11:30 - 11:40 (10 min)\n* Po 5. lekcji (dluga przerwa): 12:25 - 12:45 (20 min)\n* Po 6. lekcji: 13:30 - 13:45 (15 min)\n* Po 7. lekcji: 14:30 - 14:35 (5 min)'
+            bot_response = '**Oto lista przerw między lekcjami:**\n* Po 1. lekcji: 08:45 - 08:55 (10 min)\n* Po 2. lekcji: 09:40 - 09:50 (10 min)\n* Po 3. lekcji: 10:35 - 10:45 (10 min)\n* Po 4. lekcji: 11:30 - 11:40 (10 min)\n* Po 5. lekcji (długa przerwa): 12:25 - 12:45 (20 min)\n* Po 6. lekcji: 13:30 - 13:45 (15 min)\n* Po 7. lekcji: 14:30 - 14:35 (5 min)'
         elif 'lekcj' in zapytanie_clean or 'godzin' in zapytanie_clean or 'dzwon' in zapytanie_clean:
-            bot_response = '**Oto pelny rozklad dzwonkow:**\n\n' + '\n'.join([f'* Lekcja {l}: {s} - {k}' for l, (s, k) in plan_lekcji.items()])
+            bot_response = '**Oto pełny rozkład dzwonków:**\n\n' + '\n'.join([f'* Lekcja {l}: {s} - {k}' for l, (s, k) in plan_lekcji.items()])
         else:
-            bot_response = 'Nie do konca zrozumialem. Sprobuj zapytac np.: 'kiedy jest lekcja 5?' lub 'kiedy sa przerwy?'.'
+            bot_response = 'Nie do końca zrozumiałem. Spróbuj zapytać np.: 'kiedy jest lekcja 5?' lub 'kiedy są przerwy?'.'
 
     with st.chat_message('assistant'):
         st.markdown(bot_response)

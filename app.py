@@ -118,3 +118,6 @@ header = widgets.HTML("""<div style='background-color: #4285F4; color: white; pa
 quick_buttons = widgets.HBox([btn_lessons, btn_breaks])
 input_row = widgets.HBox([text_input, button_send, button_clear])
 layout_container = widgets.VBox([header, quick_buttons, input_row, output])
+
+# Wyświetlenie interfejsu graficznego
+display(layout_container)
